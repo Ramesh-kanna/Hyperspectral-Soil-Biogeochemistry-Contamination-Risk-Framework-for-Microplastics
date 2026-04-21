@@ -1,0 +1,56 @@
+# Project configuration for Biogeochemistry ML Framework
+
+data:
+  raw_dir: "data/raw/"
+  processed_dir: "data/processed/"
+  results_dir: "data/results/"
+  random_seed: 42
+
+preprocessing:
+  snv: true
+  msc: true
+  savgol_window: 11
+  savgol_order: 2
+  derivative_order: 1
+
+feature_selection:
+  method: "cars"           # cars, vip, boruta, none
+  cars_n_iter: 50
+  cars_fold: 5
+
+data_fusion:
+  methods: ["sc", "opa_pcc", "gra"]
+  opa_pcc_threshold: 0.95
+
+models:
+  plsr:
+    n_components_range: [1, 30]
+    cv_folds: 5
+  rf:
+    n_estimators_range: [50, 100, 200, 500]
+    max_depth_range: [None, 10, 20, 30]
+    min_samples_split_range: [2, 5, 10]
+  xgb:
+    n_estimators_range: [100, 200, 500]
+    max_depth_range: [3, 6, 9]
+    learning_rate_range: [0.01, 0.05, 0.1, 0.2]
+  bpnn:
+    hidden_layers: [64, 32, 16]
+    epochs: 100
+    learning_rate: 0.001
+    batch_size: 32
+
+evaluation:
+  metrics: ["r2", "rmse", "rpd", "mae", "mape"]
+  cv_folds: 5
+  test_size: 0.15
+
+remediation:
+  biochar_feedstocks: ["rice_husk", "sewage_sludge", "wood_chips"]
+  pyrolysis_temps: [350, 550, 750]
+  isotherm_models: ["langmuir", "freundlich"]
+
+dashboard:
+  title: "Soil Contamination Risk Assessment & Remediation Advisor"
+  theme: "light"
+  port: 8501
